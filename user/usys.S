@@ -105,3 +105,23 @@ uptime:
  li a7, SYS_uptime
  ecall
  ret
+.global sem_open
+sem_open:
+ li a7, SYS_sem_open
+ ecall
+ ret
+.global sem_close
+sem_close:
+ li a7, SYS_sem_close
+ ecall
+ ret
+.global sem_up
+sem_up:
+ li a7, SYS_sem_up
+ ecall
+ ret
+.global sem_down
+sem_down:
+ li a7, SYS_sem_down
+ ecall
+ ret
