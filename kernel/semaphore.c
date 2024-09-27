@@ -71,11 +71,14 @@ int sem_up(int sem){ //puede ser que se intente hacer up de un sem
         return 0;
     }
     acquire(&(semaphores[sem].lock));
-
-    if(semaphores[sem].value==0){ //si esta "dormido", lo "levantamos"
-        wakeup(&semaphores[sem]);
+    if(semaphores[sem].init==1){
+        if(semaphores[sem].value==0){ //si esta "dormido", lo "levantamos"
+            wakeup(&semaphores[sem]);
+        }
+        semaphores[sem].value++;
+    } else{
+        printf("ERROR: Semáforo cerrado");
     }
-    semaphores[sem].value++;
     release(&(semaphores[sem].lock));
 
     return sem;
@@ -86,12 +89,16 @@ int sem_down(int sem){
         printf("ERROR: semaforo invalido(down)"); // pongo down para saber donde fallo despues lo sacamos en el final
         return 0;
     }
-
+    
     acquire(&(semaphores[sem].lock));
-    while (semaphores[sem].value==0){ // mientras el semaforo este en 0 significa que esta dormido y tiene que esperar un up que le hace wakeup.
-        sleep(&(semaphores[sem]), &(semaphores[sem].lock));
+    if(semaphores[sem].init==1){
+        while (semaphores[sem].value==0){ // mientras el semaforo este en 0 significa que esta dormido y tiene que esperar un up que le hace wakeup.
+            sleep(&(semaphores[sem]), &(semaphores[sem].lock));
+        }
+        semaphores[sem].value--;
+    } else{
+         printf("ERROR: Semáforo cerrado");
     }
-    semaphores[sem].value--;
     release(&semaphores[sem].lock);
 
     return sem;
