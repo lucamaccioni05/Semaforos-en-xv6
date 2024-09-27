@@ -1,0 +1,129 @@
+
+xv6 kernel is booting
+
+hart 1 starting
+hart 2 starting
+init: starting sh
+$ pingpong 10 & ; pingpong 10 & ; pingpong 20 ; echo DONE
+ping 
+ping 
+   p   p o npgo n
+g
+ 
+in
+pgip inngg  
+
+
+         ppoonngg  
+
+
+
+ p pi npgo n
+g  i n 
+ 
+pognp g
+ i
+n
+ g   
+ p p i n gp o
+onngg  
+
+
+
+pp iinng   
+ gp o n  
+g  p
+o
+ng p   
+ 
+pionnpgi n
+g g 
+      p o np
+ogn g
+ 
+
+
+
+pipnpgi n
+g 
+ i n g  po 
+ n    p o npgo n
+g
+ g
+ p
+in
+pgi n
+g
+  
+   p i n p opnogn g
+ 
+
+g
+ 
+pp i n g  p
+oni n g   
+pgo n g   
+p
+on p
+ign g
+ 
+
+
+ p i ngp  
+ipon g  n
+g   
+ 
+  p ppionngg  
+
+o 
+ n p ipnogn gg  
+
+
+
+
+p i n g  p
+on  pgi n
+g
+  
+  p p o ipnognn g
+ g
+  
+ 
+  
+ppionngg  
+
+
+    pong 
+
+ping 
+    pong 
+
+ping 
+    pong 
+
+ping 
+    pong 
+
+ping 
+    pong 
+
+ping 
+    pong 
+
+ping 
+    pong 
+
+ping 
+    pong 
+
+ping 
+    pong 
+
+ping 
+    pong 
+
+ping 
+    pong 
+
+DONE
+$ qemu-system-riscv64: terminating on signal 15 from pid 14987 (make)
