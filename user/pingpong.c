@@ -31,7 +31,7 @@ int main(int argc, char *argv[]){
 
     int sem_ping = sem_open(0, 1);
     int sem_pong = sem_open(1, 0);
-	int id = fork()
+	int id = fork();
 	
 	if(id == -1){
 		perror("ERROR!: fork\n");
