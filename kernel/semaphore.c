@@ -18,21 +18,13 @@ struct semaphore{
 
 struct semaphore semaphores[MAX_SEM];
 
-void sem_init(void){ //inicializamos el semaforo 
-    for(int i = 0; i < MAX_SEM; i++){
-        initlock(&(semaphores[i].lock), "semaphore");
-        semaphores[i].init = 0;
-        semaphores[i].value = 0;    
-    }
-}
-
 int sem_open(int sem, int value){
     if(sem < 0 || sem > MAX_SEM){
         printf("ERROR: semaforo invalido(open)"); // pongo open para saber donde fallo despues lo sacamos en el final
         return 0;
     }
     int sem_actual = sem;
-    if(semaphores[sem].init != 0){          //si sem esta libre lo uso sino:
+    if(semaphores[sem].init == 1){          //si sem esta ocupado busco otro
         sem_actual=0;                       //iteramos todos los semaforos del array a fuerza bruta para ver cual esta sin usarse.
         while(semaphores[sem_actual].init && sem_actual<MAX_SEM){ //cuando devuelve falso entonces encontramos el que no se esta usando
             sem_actual++;
@@ -42,6 +34,7 @@ int sem_open(int sem, int value){
             return 0;
         }
     }
+    initlock(&(semaphores[sem_actual].lock) , "semaphore");
     acquire(&(semaphores[sem_actual].lock)); //adquiero el lock
     semaphores[sem_actual].init=1;
     semaphores[sem_actual].value=value;
